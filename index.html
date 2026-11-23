@@ -72,6 +72,8 @@
     .mobile-menu a:hover { background: var(--green-soft); }
   }
   @media (max-width: 520px) { .nav-right .btn.email { display: none; } }
+  @media (max-width: 380px) { .nav-right .btn.green { display: none; } .logo { font-size: 18px; } }
+  @media (max-width: 1024px) { #orb { opacity: .3; } }
 
   /* ---------- Hero: pinned scroll scene ---------- */
   .hero { position: relative; height: 240vh; background: var(--grey); }
@@ -109,6 +111,16 @@
   @media (max-width: 900px) {
     .b2, .b3 { display: none; }
     .b1 { left: 4%; top: 19%; } .b4 { right: 4%; top: 24%; } .b5 { right: 6%; top: auto; bottom: 20%; }
+  }
+  @media (max-width: 380px) {
+    .status { font-size: 11.5px; padding: 7px 12px; max-width: calc(100vw - 24px); white-space: normal; text-align: center; }
+    .badge { display: none; }
+  }
+  @media (max-height: 520px) {
+    .badge { display: none; }
+    .status { top: 84px; font-size: 12px; padding: 6px 14px; }
+    .hero-actions { bottom: 14px; }
+    .signature { width: clamp(260px, 36vw, 460px); }
   }
   @media (max-width: 560px) {
     .badge b { font-size: 15px; } .badge small { font-size: 10px; }
@@ -201,7 +213,7 @@
   /* ---------- Contact ---------- */
   .contact { padding-block: 150px 40px; }
   .contact .avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; display: block; margin-bottom: 26px; box-shadow: 0 10px 30px -12px rgba(0,0,0,.35); }
-  .contact h2 { font-size: clamp(64px, 12vw, 176px); line-height: .9; text-transform: uppercase; letter-spacing: -0.02em; margin: 10px 0 40px; }
+  .contact h2 { font-size: clamp(44px, 12.5vw, 176px); line-height: .9; text-transform: uppercase; letter-spacing: -0.02em; margin: 10px 0 40px; }
   .links { display: flex; flex-wrap: wrap; gap: 14px 34px; font-size: 18px; }
   .links a, .links button { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
   .links a:hover, .links button:hover { color: var(--green); }
@@ -483,12 +495,15 @@
   var hero = document.getElementById("home"), stage = document.getElementById("stage"), clip = document.getElementById("photoClip");
   var layer = document.getElementById("photoLayer"), colorImg = document.getElementById("photoColor");
   var marquee = document.getElementById("marquee"), sigRect = document.getElementById("sigRect");
+  var statusEl = document.querySelector(".status"), ctaEl = document.querySelector(".hero-actions"), sigEl = document.querySelector(".signature");
   var L = { x: 0, y: 0, k: 1 };
   function heroUpdate() {
     var vw = stage.clientWidth, vh = stage.clientHeight, y = Math.max(0, -hero.getBoundingClientRect().top);
     var t = reduce ? 1 : clamp(y / (vh * 1.05)), p = 1 - Math.pow(1 - t, 3);
-    var cw = clamp(vw * .32, 260, 460), ch = cw * .96, cx = vw / 2, cy = vh * .5;
+    var sb = statusEl.offsetTop + statusEl.offsetHeight + 18, ct = ctaEl.offsetTop - 18;
+    var cw = Math.min(clamp(vw * .32, 260, 460), (ct - sb) / .96, vw - 32), ch = cw * .96, cx = vw / 2, cy = (sb + ct) / 2;
     var top = cy - ch / 2, side = cx - cw / 2, bottom = vh - top - ch;
+    sigEl.style.top = cy + "px";
     clip.style.clipPath = "inset(" + (top * p) + "px " + (side * p) + "px " + (bottom * p) + "px " + (side * p) + "px round " + (28 * p) + "px)";
     var D = Math.max(vw, vh * 1.1);
     var x0 = (vw - D) / 2, y0 = clamp(vh * .44 - .27 * D, vh - D, 0);

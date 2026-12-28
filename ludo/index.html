@@ -83,9 +83,9 @@ label{display:grid;gap:2px;font-weight:700}
 <script>
 window.structuredClone||=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
 Promise.any||=l=>new Promise((y,n)=>{let k=0;l.forEach(p=>p.then(y,e=>++k===l.length&&n(e)))});
-/* online rooms without accounts: small retained messages through two free public relays */
+/* online rooms without accounts: small retained messages through free public relays */
 {
-const RELAYS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'], ROOT='teamludo-k7mq2x9vhd/';
+const RELAYS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'], ROOT='teamludo-k7mq2x9vhd/';
 const have={}, subs=new Set(); let synced=false, up, t=0;
 const ready=new Promise(r=>up=r);
 const tell=()=>{clearTimeout(t);t=setTimeout(()=>synced&&subs.forEach(f=>f()),30)};
@@ -114,7 +114,7 @@ const query=(test,n)=>{const run=()=>({docs:Object.keys(have).filter(k=>k.endsWi
  return{where:(f,o,v)=>query(o==='<'?d=>d[f]<v:d=>d[f]===v,n),limit:k=>query(test,k),get:async()=>run(),onSnapshot:f=>listen(()=>f(run()))}};
 const db={doc,collection:()=>query(()=>true,99)};
 window.claude={use:async n=>n==='db'?(await ready,db):null};
-setTimeout(()=>{if(!synced&&window.mqtt)document.getElementById('net').textContent='Still connecting. Check your internet, or play on this device.'},12000);
+setTimeout(()=>{if(!synced&&window.mqtt)document.getElementById('net').textContent='Still connecting ('+cs.filter(c=>c.connected).length+' of '+cs.length+' relays reached). Check your internet, or play on this device.'},12000);
 }
 </script>
 <script>
